@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoría de Informes Técnicos</title>
+
+    <style>
+        /* Colores principales del proyecto */
+        :root {
+            --verde: #1f4d3a;
+            --hoja: #3f7d4e;
+            --amarillo: #e9b44c;
+            --crema: #f7f5ee;
+            --texto: #26302b;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--texto);
+            background: var(--crema);
+        }
+
+        header {
+            padding: 56px 7% 46px;
+            color: white;
+            background: var(--verde);
+            border-bottom: 8px solid var(--amarillo);
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: clamp(1.9rem, 4.5vw, 3rem);
+            line-height: 1.2;
+        }
+
+        header p {
+            margin: 0;
+            max-width: 620px;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 12px 7%;
+            background: white;
+            border-bottom: 1px solid #ddd8c8;
+        }
+
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 28px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--verde);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            border-bottom-color: var(--amarillo);
+        }
+
+        main {
+            width: min(920px, 90%);
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 40px 0;
+            border-bottom: 1px solid #ddd8c8;
+            scroll-margin-top: 55px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: var(--verde);
+        }
+
+        article {
+            padding: 18px 22px;
+            background: white;
+            border-left: 5px solid var(--hoja);
+        }
+
+        article h3 { margin-top: 0; }
+
+        figure { margin: 22px 0 0; }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        figcaption {
+            margin-top: 6px;
+            font-size: 0.9rem;
+            color: #5d665f;
+        }
+
+        /* Los servicios se muestran como fichas de un archivador */
+        .servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .servicios li {
+            padding: 16px 18px;
+            background: white;
+            border-top: 5px solid var(--amarillo);
+            border-radius: 4px 18px 4px 4px;
+        }
+
+        .servicios strong {
+            display: block;
+            color: var(--verde);
+        }
+
+        a { color: var(--hoja); }
+
+        iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: 0;
+            border-radius: 8px;
+        }
+
+        aside {
+            margin: 36px 0;
+            padding: 22px 26px;
+            background: #fdf0cf;
+            border-radius: 8px;
+        }
+
+        footer {
+            padding: 24px 7%;
+            color: white;
+            text-align: center;
+            background: var(--verde);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Auditoría de Informes Técnicos</h1>
+        <p>"Un lugar para guardar, organizar y encontrar los informes y datos de una empresa."</p>
+    </header>
+
+    <nav aria-label="Menú principal">
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#quienes-somos">Quiénes Somos</a></li>
+            <li><a href="#servicios">Servicios o Productos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="inicio">
+            <h2>Inicio</h2>
+            <p>Bienvenido. Este proyecto propone un espacio web donde una empresa pueda guardar sus informes técnicos, revisarlos y encontrarlos sin complicaciones.</p>
+
+            <article>
+                <h3>¿Qué problema queremos resolver?</h3>
+                <p>Muchas empresas tienen sus informes repartidos entre carpetas, correos, hojas de Excel y papeles. Cuando alguien necesita uno, cuesta encontrarlo o saber si ya fue revisado.</p>
+            </article>
+        </section>
+
+        <section id="quienes-somos">
+            <h2>Quiénes Somos</h2>
+            <p>Soy estudiante de Tecnologías de la Información y también he trabajado en campo, en el cultivo de piña. Ahí aprendí que anotar un dato es solo el primer paso: después hay que revisarlo, ordenarlo y poder encontrarlo cuando hace falta. De esa experiencia nace Auditoría de Informes Técnicos, un proyecto académico que busca reunir los informes de una empresa en un solo lugar digital.</p>
+            <p>La idea es que cada documento tenga su título, fecha, autor, área y estado, para saber de un vistazo si está completo, si tiene observaciones o si todavía falta revisarlo. El sistema está en su primera etapa y crecerá poco a poco con lo que vaya aprendiendo en la carrera. Quiero que sea sencillo, claro y útil para quien no es experto en computadoras.</p>
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85"
+                     alt="Persona revisando documentos y datos en una mesa de trabajo">
+                <figcaption>Revisar con calma cada informe ayuda a detectar errores a tiempo.</figcaption>
+            </figure>
+        </section>
+
+        <section id="servicios">
+            <h2>Servicios o Productos</h2>
+            <p>Estas son las funciones que se propone incorporar al sistema:</p>
+            <ul class="servicios">
+                <li><strong>Subida de informes</strong> Cargar archivos PDF, Word o Excel.</li>
+                <li><strong>Datos de cada informe</strong> Registrar título, fecha, autor, área y categoría.</li>
+                <li><strong>Búsqueda y filtros</strong> Encontrar un informe por cualquiera de esos datos.</li>
+                <li><strong>Revisión y observaciones</strong> Marcar datos incompletos y el estado de cada informe.</li>
+                <li><strong>Acceso por usuario</strong> Definir quién puede ver, subir o borrar.</li>
+                <li><strong>Historial</strong> Saber quién subió o modificó cada informe.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Video: ¿en qué consiste la gestión documental?</h2>
+            <p>Este video explica cómo digitalizar y organizar documentos, que es la base de nuestra propuesta.</p>
+            <iframe
+                src="https://www.youtube.com/embed/XgcyjWAoX-Y"
+                title="¿En qué consiste la gestión documental?"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <p><a href="https://www.youtube.com/watch?v=XgcyjWAoX-Y" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a></p>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <p>¿Tienes una sugerencia para mejorar el proyecto? Escríbeme.</p>
+            <ul>
+                <li>Correo electrónico: <a href="mailto:tu-correo@ejemplo.com">yanalajefferson1999@gmail.com</a></li>
+                <li>Teléfono: <a href="tel:+593900000000">+593 978717262</a></li>
+                <li>Dirección: Santo Domingo, Ecuador</li>
+                <li>Redes sociales:
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a> |
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                </li>
+            </ul>
+        </section>
+
+        <aside>
+            <h2>Información importante</h2>
+            <p><strong>Horario de atención:</strong> lunes a viernes, de 18:00 a 20:00.</p>
+            <p><strong>Próximas mejoras:</strong> base de datos, inicio de sesión, reportes y gráficos.</p>
+        </aside>
+    </main>
+
+    <footer>
+        <p><strong>Desarrollado por: Jefferson Yanala</strong></p>
+        <p>Asignatura: Desarrollo de Aplicaciones Web "E" | Año: 2026</p>
+    </footer>
+</body>
+</html>
