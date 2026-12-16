@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Proyecto académico para guardar, organizar y encontrar los informes de una empresa.">
+    <title>Auditoría de Informes Técnicos</title>
+
+    <!-- Bootstrap 5 mediante CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* ====== Colores y tipografía del proyecto ====== */
+        :root {
+            --verde: #1f4d3a;
+            --hoja: #3f7d4e;
+            --amarillo: #e9b44c;
+            --crema: #f7f5ee;
+            --texto: #26302b;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--texto);
+            background: var(--crema);
+        }
+
+        h1, h2, h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--verde);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        section { scroll-margin-top: 70px; }
+
+        /* ====== Menú ====== */
+        .menu-principal {
+            background: var(--verde);
+            border-bottom: 4px solid var(--amarillo);
+        }
+
+        .menu-principal .navbar-brand {
+            color: #fff;
+            font-family: Georgia, serif;
+            font-weight: bold;
+        }
+
+        .menu-principal .nav-link {
+            color: #e8efe9;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+        }
+
+        .menu-principal .nav-link:hover,
+        .menu-principal .nav-link:focus {
+            color: #fff;
+            border-bottom-color: var(--amarillo);
+        }
+
+        /* ====== Encabezado (portada) ====== */
+        .portada {
+            padding: 56px 0 48px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--verde) 0%, var(--hoja) 100%);
+        }
+
+        .portada h1 {
+            color: #fff;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+        }
+
+        .portada .lead { max-width: 620px; }
+
+        /* ====== Botones propios ====== */
+        .btn-amarillo {
+            color: var(--verde);
+            font-weight: 700;
+            background: var(--amarillo);
+            border: 2px solid var(--amarillo);
+            border-radius: 30px;
+            padding: 10px 26px;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .btn-amarillo:hover {
+            color: var(--verde);
+            background: #f1c566;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, .2);
+        }
+
+        .btn-contorno {
+            color: #fff;
+            font-weight: 600;
+            border: 2px solid #fff;
+            border-radius: 30px;
+            padding: 10px 26px;
+        }
+
+        .btn-contorno:hover {
+            color: var(--verde);
+            background: #fff;
+        }
+
+        .btn-verde {
+            color: #fff;
+            font-weight: 600;
+            background: var(--verde);
+            border-radius: 30px;
+            padding: 10px 24px;
+        }
+
+        .btn-verde:hover {
+            color: #fff;
+            background: var(--hoja);
+        }
+
+        /* ====== Tarjetas ====== */
+        .tarjeta-problema {
+            background: #fff;
+            border: 0;
+            border-left: 6px solid var(--amarillo);
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(31, 77, 58, .1);
+        }
+
+        .tarjeta-servicio {
+            border: 0;
+            border-top: 5px solid var(--amarillo);
+            border-radius: 6px 22px 6px 6px;
+            box-shadow: 0 4px 14px rgba(31, 77, 58, .1);
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .tarjeta-servicio:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(31, 77, 58, .18);
+        }
+
+        .tarjeta-servicio .icono {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .tarjeta-servicio .card-title {
+            font-family: Georgia, serif;
+            color: var(--verde);
+        }
+
+        /* ====== Imagen, video y aside ====== */
+        .imagen-redonda {
+            border-radius: 12px 40px 12px 12px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
+        }
+
+        .aviso {
+            background: #fdf0cf;
+            border-left: 6px solid var(--amarillo);
+            border-radius: 10px;
+        }
+
+        /* ====== Portada del video ====== */
+        .video-portada {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--verde);
+            border: 0;
+            border-radius: 12px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .2);
+        }
+
+        .video-portada img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .9;
+            transition: transform .4s, opacity .3s;
+        }
+
+        .video-portada:hover img {
+            opacity: 1;
+            transform: scale(1.04);
+        }
+
+        .video-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 78px;
+            height: 78px;
+            padding-left: 6px;
+            font-size: 2rem;
+            color: var(--verde);
+            background: var(--amarillo);
+            border-radius: 50%;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+            transform: translate(-50%, -50%);
+            transition: transform .2s;
+        }
+
+        .video-portada:hover .video-play {
+            transform: translate(-50%, -50%) scale(1.12);
+        }
+
+        .video-texto {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            padding: 24px 16px 12px;
+            font-weight: 600;
+            color: #fff;
+            text-align: left;
+            background: linear-gradient(transparent, rgba(0, 0, 0, .75));
+        }
+
+        /* ====== Formulario ====== */
+        .form-control:focus {
+            border-color: var(--hoja);
+            box-shadow: 0 0 0 .25rem rgba(63, 125, 78, .25);
+        }
+
+        /* ====== Pie de página ====== */
+        footer {
+            color: #fff;
+            background: var(--verde);
+            border-top: 6px solid var(--amarillo);
+        }
+
+        /* ====== Pantallas pequeñas ====== */
+        @media (max-width: 576px) {
+            .portada { padding: 60px 0 50px; }
+            .portada .btn { width: 100%; margin-bottom: 8px; }
+            .imagen-redonda { border-radius: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========== ENCABEZADO ========== -->
+    <header>
+        <nav class="navbar navbar-expand-lg menu-principal sticky-top" aria-label="Menú principal">
+            <div class="container">
+                <a class="navbar-brand" href="#inicio">Auditoría de Informes</a>
+                <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#menu" aria-controls="menu" aria-expanded="false"
+                        aria-label="Mostrar u ocultar el menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quiénes Somos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#servicios">Servicios o Productos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ========== INICIO ========== -->
+        <section id="inicio">
+            <div class="portada text-center text-md-start">
+                <div class="container">
+                    <h1 class="mb-3">Auditoría de Informes Técnicos</h1>
+                    <p class="lead mb-4">Un lugar para guardar, organizar y encontrar los informes y datos de una empresa.</p>
+                    <a href="#servicios" class="btn btn-amarillo me-md-2 mb-2">Ver qué ofrece</a>
+                    <a href="#contacto" class="btn btn-contorno mb-2">Escríbeme</a>
+                </div>
+            </div>
+
+            <div class="container py-4">
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+                        <p class="fs-5 text-center">Bienvenido. Este proyecto propone un espacio web donde una empresa pueda guardar sus informes técnicos, revisarlos y encontrarlos sin complicaciones.</p>
+
+                        <article class="card tarjeta-problema mt-4">
+                            <div class="card-body p-4">
+                                <h2 class="h4">¿Qué problema queremos resolver?</h2>
+                                <p class="mb-0">Muchas empresas tienen sus informes repartidos entre carpetas, correos, hojas de Excel y papeles. Cuando alguien necesita uno, cuesta encontrarlo o saber si ya fue revisado.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== QUIÉNES SOMOS ========== -->
+        <section id="quienes-somos" class="py-4 bg-white">
+            <div class="container">
+                <h2 class="text-center mb-4">Quiénes Somos</h2>
+                <div class="mx-auto" style="max-width: 900px;">
+                    <p>Soy estudiante de Tecnologías de la Información y también he trabajado en campo, en el cultivo de piña. Ahí aprendí que anotar un dato es solo el primer paso: después hay que revisarlo, ordenarlo y poder encontrarlo cuando hace falta. De esa experiencia nace Auditoría de Informes Técnicos, un proyecto académico que busca reunir los informes de una empresa en un solo lugar digital.</p>
+                    <p>La idea es que cada documento tenga su título, fecha, autor, área y estado, para saber de un vistazo si está completo, si tiene observaciones o si todavía falta revisarlo. El sistema está en su primera etapa y crecerá poco a poco con lo que vaya aprendiendo en la carrera. Quiero que sea sencillo, claro y útil para quien no es experto en computadoras.</p>
+                    <figure class="m-0">
+                        <img class="img-fluid imagen-redonda w-100"
+                             style="max-height: 300px; object-fit: cover;"
+                             src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85"
+                             alt="Persona revisando documentos y datos en una mesa de trabajo">
+                        <figcaption class="small text-muted mt-2">Revisar con calma cada informe ayuda a detectar errores a tiempo.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SERVICIOS O PRODUCTOS ========== -->
+        <section id="servicios" class="py-4">
+            <div class="container">
+                <h2 class="text-center mb-2">Servicios o Productos</h2>
+                <p class="text-center mb-4">Estas son las funciones que se propone incorporar al sistema.</p>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+                    <div class="col">
+                        <article class="card tarjeta-servicio h-100">
+                            <div class="card-body p-4">
+                                <div class="icono mb-2" aria-hidden="true">📤</div>
+                                <h3 class="card-title h5">Subida de informes</h3>
+                                <p class="card-text">Cargar archivos PDF, Word o Excel.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card tarjeta-servicio h-100">
+                            <div class="card-body p-4">
+                                <div class="icono mb-2" aria-hidden="true">🗂️</div>
+                                <h3 class="card-title h5">Datos de cada informe</h3>
+                                <p class="card-text">Registrar título, fecha, autor, área y categoría.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card tarjeta-servicio h-100">
+                            <div class="card-body p-4">
+                                <div class="icono mb-2" aria-hidden="true">🔎</div>
+                                <h3 class="card-title h5">Búsqueda y filtros</h3>
+                                <p class="card-text">Encontrar un informe por cualquiera de esos datos.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card tarjeta-servicio h-100">
+                            <div class="card-body p-4">
+                                <div class="icono mb-2" aria-hidden="true">✅</div>
+                                <h3 class="card-title h5">Revisión y observaciones</h3>
+                                <p class="card-text">Marcar datos incompletos y el estado de cada informe.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card tarjeta-servicio h-100">
+                            <div class="card-body p-4">
+                                <div class="icono mb-2" aria-hidden="true">🔐</div>
+                                <h3 class="card-title h5">Acceso por usuario</h3>
+                                <p class="card-text">Definir quién puede ver, subir o borrar.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card tarjeta-servicio h-100">
+                            <div class="card-body p-4">
+                                <div class="icono mb-2" aria-hidden="true">🕘</div>
+                                <h3 class="card-title h5">Historial</h3>
+                                <p class="card-text">Saber quién subió o modificó cada informe.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== VIDEO + INFORMACIÓN IMPORTANTE ========== -->
+        <section class="py-4 bg-white">
+            <div class="container">
+                <div class="mx-auto" style="max-width: 900px;">
+                    <div>
+                        <h2 class="h3">Video: ¿en qué consiste la gestión documental?</h2>
+                        <p>Este video explica cómo digitalizar y organizar documentos, que es la base de nuestra propuesta.</p>
+                        <!-- Portada del video: al hacer clic se carga el reproductor de YouTube -->
+                        <div class="ratio ratio-16x9" id="video-caja">
+                            <button type="button" class="video-portada" id="video-portada" data-video="XgcyjWAoX-Y"
+                                    aria-label="Reproducir el video: ¿En qué consiste la gestión documental?">
+                                <img src="https://img.youtube.com/vi/XgcyjWAoX-Y/hqdefault.jpg"
+                                     alt="Portada del video sobre gestión documental" loading="lazy">
+                                <span class="video-play" aria-hidden="true">▶</span>
+                                <span class="video-texto">¿En qué consiste la gestión documental?</span>
+                            </button>
+                        </div>
+                        <p class="mt-2"><a href="https://www.youtube.com/watch?v=XgcyjWAoX-Y" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a></p>
+                    </div>
+
+                    <aside class="mt-3">
+                        <div class="aviso p-4">
+                            <h2 class="h4">Información importante</h2>
+                            <p><strong>Horario de atención:</strong> lunes a viernes, de 18:00 a 20:00.</p>
+                            <p class="mb-0"><strong>Próximas mejoras:</strong> base de datos, inicio de sesión, reportes y gráficos.</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTACTO ========== -->
+        <section id="contacto" class="py-4">
+            <div class="container">
+                <h2 class="text-center mb-2">Contacto</h2>
+                <p class="text-center mb-4">¿Tienes una sugerencia para mejorar el proyecto? Escríbeme.</p>
+
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <form id="formulario" class="card border-0 shadow-sm p-4" novalidate>
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="nombre" placeholder="Tu nombre completo" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="correo" class="form-label">Correo electrónico</label>
+                                <input type="email" class="form-control" id="correo" placeholder="nombre@correo.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="asunto" class="form-label">Asunto</label>
+                                <input type="text" class="form-control" id="asunto" placeholder="¿De qué quieres hablar?" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="mensaje" class="form-label">Mensaje</label>
+                                <textarea class="form-control" id="mensaje" rows="4" placeholder="Escribe aquí tu mensaje" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-verde">Enviar mensaje</button>
+                            <div id="respuesta" class="alert alert-success mt-3 mb-0 d-none" role="alert">
+                                ¡Gracias! Tu mensaje fue registrado (formulario de demostración).
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <h3 class="h5 mb-3">Otras formas de contactarme</h3>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2">📧 <a href="mailto:yanalajefferson1999@gmail.com">yanalajefferson1999@gmail.com</a></li>
+                            <li class="mb-2">📞 <a href="tel:+593978717262">+593 978717262</a></li>
+                            <li>📍 Santo Domingo, Ecuador</li>
+                        </ul>
+
+                        <div class="d-grid gap-2 d-sm-flex d-lg-grid">
+                            <a class="btn btn-verde" href="mailto:yanalajefferson1999@gmail.com">Enviar correo</a>
+                            <a class="btn btn-outline-success" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                            <a class="btn btn-outline-success" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                            <a class="btn btn-outline-success" href="https://www.google.com/maps/search/?api=1&query=Santo+Domingo+Ecuador" target="_blank" rel="noopener noreferrer">Ver ubicación</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="text-center py-4">
+        <div class="container">
+            <p class="mb-1"><strong>Desarrollado por: Jefferson Yanala</strong></p>
+            <p class="mb-0">Asignatura: Desarrollo de Aplicaciones Web "E" | Año: 2026</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript de Bootstrap (necesario para el menú en celular) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Video: la portada se cambia por el reproductor al hacer clic
+        document.getElementById("video-portada").addEventListener("click", function () {
+            var id = this.dataset.video;
+
+            // Si la página se abre como archivo (sin servidor), YouTube bloquea el reproductor incrustado.
+            // En ese caso se abre el video directamente en YouTube.
+            if (location.protocol === "file:") {
+                window.open("https://www.youtube.com/watch?v=" + id, "_blank", "noopener");
+                return;
+            }
+
+            var visor = document.createElement("iframe");
+            visor.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
+            visor.title = "¿En qué consiste la gestión documental?";
+            visor.allow = "autoplay; encrypted-media; picture-in-picture";
+            visor.referrerPolicy = "strict-origin-when-cross-origin";
+            visor.allowFullscreen = true;
+            document.getElementById("video-caja").replaceChildren(visor);
+        });
+
+        // Formulario de demostración: muestra un mensaje en lugar de enviar datos
+        document.getElementById("formulario").addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (this.checkValidity()) {
+                document.getElementById("respuesta").classList.remove("d-none");
+                this.reset();
+            } else {
+                this.reportValidity();
+            }
+        });
+    </script>
+</body>
+</html>
